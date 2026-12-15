@@ -1,0 +1,19 @@
+name: Rename file
+on:
+  push:
+    paths: ['.github/workflows/rename.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv velna_stabule_adv.html index.html
+          git rm .github/workflows/rename.yml
+          git commit -m "Rename velna_stabule_adv.html to index.html"
+          git push
